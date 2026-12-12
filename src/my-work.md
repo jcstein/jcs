@@ -2,7 +2,7 @@
 
 ## [Projects](./projects.md)
 
-## [Talks](./presentations.md)
+<h2 id="talks"><a id="presentations" href="presentations.html">Talks</a></h2>
 
 ## Other work
 
