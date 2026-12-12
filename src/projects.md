@@ -1,6 +1,7 @@
 # Projects
 
 - [Scorch](https://scorch.jcstein.dev) - [GitHub](https://github.com/jcstein/scorch) - A web app for tracking war damage, oil fires, and emissions through public sources
+- [Agent Starter](https://github.com/jcstein/shipyard-agent-starter) - The starter project from my Shipyard hackathon session. The agent accepts payments through Stripe and pays for inference in TIA.
 - [Breathe](https://github.com/jcstein/breathe) - A macOS menu bar breathing pacer with 5.5s inhale/exhale cycles based on James Nestor's _Breath_
 - [Celestia Gas Price](https://github.com/jcstein/celestia-gas-price) - Raycast extension for Celestia gas prices
 - [Celestia Address](https://github.com/jcstein/celestia-address) - Raycast extension for viewing Celestia addresses on Celenium
@@ -48,6 +49,6 @@
 - [buildspace - playable NFTs](https://replit.com/@joshcs/nft-game-starter-project)
 - [buildspace - minting site](https://replit.com/@joshcs/nft-starter-project)
 - [buildspace - intro to web3](https://replit.com/@joshcs/waveportal-starter-project)
-- [Sequoia Vans, i18n demo](https://github.com/jcstein/sequoia-vans)
+- [Sequoia Vans](https://github.com/jcstein/sequoia-vans) - I designed the logo and built the website and progressive web app in English and German.
 - [3SLR Zora Demo](https://github.com/jcstein/3slr-zora)
 - [Is SNL New Tonight?](https://is-snl-new-tonight.jcstein.dev)

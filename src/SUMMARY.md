@@ -1,10 +1,10 @@
 # Summary
 
-[Intro](README.md)
+[Home](README.md)
 
 - [About me](./about-me.md)
 - [Projects](./projects.md)
-- [Presentations](./presentations.md)
+- [Talks](./presentations.md)
 - [My work](./my-work.md)
 
 ---
