@@ -1,0 +1,9 @@
+<header class="masthead">
+    <a class="wordmark" href="{{ path_to_root }}index.html" aria-label="jcstein.dev home"><img src="{{ path_to_root }}img/jcs.png" width="36" height="36" alt=""> jcstein.dev</a>
+    <nav aria-label="Portfolio">
+        <a href="{{ path_to_root }}about-me.html"{{#if (eq chapter_title "About me")}} aria-current="page"{{/if}}>About</a>
+        <a href="{{ path_to_root }}projects.html"{{#if (eq chapter_title "Projects")}} aria-current="page"{{/if}}>Projects</a>
+        <a href="{{ path_to_root }}presentations.html"{{#if (eq chapter_title "Talks")}} aria-current="page"{{/if}}>Talks</a>
+        <a href="{{ path_to_root }}my-work.html"{{#if (eq chapter_title "My work")}} aria-current="page"{{/if}}>Work</a>
+    </nav>
+</header>
