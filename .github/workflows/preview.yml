@@ -1,0 +1,34 @@
+name: Check homepage
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build with the latest mdBook release
+        run: |
+          tag=$(curl -fsSL https://api.github.com/repos/rust-lang/mdBook/releases/latest | jq -er .tag_name)
+          echo "Building with $tag"
+          curl -fsSL "https://github.com/rust-lang/mdBook/releases/download/$tag/mdbook-$tag-x86_64-unknown-linux-gnu.tar.gz" | tar -xz -C "$RUNNER_TEMP" mdbook
+          "$RUNNER_TEMP/mdbook" build
+      - name: Check homepage assets and chapter layout
+        run: |
+          grep -F 'id="desktop"' book/index.html
+          grep -F 'desktop.css' book/index.html
+          grep -F 'desktop.js' book/index.html
+          test -s book/desktop.css
+          test -s book/desktop.js
+          grep -F 'class="masthead"' book/about-me.html
+          if grep -F 'desktop.js' book/about-me.html; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: book/
+          retention-days: 3
