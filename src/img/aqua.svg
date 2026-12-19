@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sky" x2=".2" y2="1">
+   <stop stop-color="#0140a3"/><stop offset=".45" stop-color="#2688dc"/><stop offset="1" stop-color="#a1e4ff"/>
+  </linearGradient>
+  <linearGradient id="wave" x2=".25" y2="1">
+   <stop stop-color="#00328d"/><stop offset=".55" stop-color="#0764c8" stop-opacity=".7"/><stop offset="1" stop-color="#74ddff" stop-opacity=".1"/>
+  </linearGradient>
+  <linearGradient id="light" x2="0" y2="1">
+   <stop stop-color="#b1f8ff" stop-opacity=".75"/><stop offset=".6" stop-color="#6be2ff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+ </defs>
+ <path fill="url(#sky)" d="M0 0H1440V960H0z"/>
+ <g filter="url(#soft)">
+ <path fill="url(#light)" d="M0 40Q660 660 1440 110V960H0"/>
+ <path fill="url(#wave)" d="M0 65C510 690 1230 160 1440 0V960H0"/>
+ <path fill="url(#light)" d="M0 200C530 810 1100 230 1440 250V960H0"/>
+ <path fill="url(#wave)" d="M0 525C480 50 1000 900 1440 340V960H0"/>
+ <path fill="#83f3ff" opacity=".6" filter="url(#soft)" d="M-60 425Q240 925 1500 440Q400 1100-60 425"/>
+ </g>
+ <path fill="url(#light)" d="M0 452Q420 962 1440 476V960H0"/>
+ <path fill="url(#wave)" d="M0 460C440 960 1190 440 1440 530V960H0"/>
+ <path fill="url(#light)" d="M0 921C450 360 1090 1020 1440 600V960H0"/>
+ <path fill="url(#wave)" opacity=".64" d="M0 959Q330 480 1440 860V960H0"/>
+</svg>

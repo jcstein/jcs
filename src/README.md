@@ -1,14 +1,33 @@
-<section class="introduction" id="intro">
-<h1>Josh <em>Stein</em></h1>
-<p class="role">I’m a software engineer at <a href="https://celestia.org">Celestia Labs</a>.</p>
-<p>I write documentation, build demos, and work with developers at hackathons.<br>I also edit <a href="https://cips.celestia.org">Celestia Improvement Proposals</a>.</p>
-</section>
-
-<section class="selected" aria-labelledby="selected-title">
-<div class="section-heading">
-<h2 id="selected-title">Selected projects</h2>
-<a href="projects.html">All projects <span aria-hidden="true">→</span></a>
+<div class="windows">
+<section id="intro" aria-label="Read Me">
+<div class="titlebar">
+<div class="controls">
+<button type="button" aria-label="Close"></button>
+<button type="button" aria-label="Minimize"></button>
+<button type="button" aria-label="Zoom"></button>
 </div>
+<b>Read Me</b>
+</div>
+<div class="bio">
+<img src="img/josh-desktop.webp" alt="Josh Stein">
+<div>
+<h1>Josh Stein</h1>
+<p>I’m a software engineer at <a href="https://celestia.org">Celestia Labs</a>.</p>
+<p>I write documentation, build demos, and work with developers at hackathons. I also edit <a href="https://cips.celestia.org">Celestia Improvement Proposals</a>.</p>
+</div>
+</div>
+</section>
+<section id="projects" aria-labelledby="selected-title">
+<div class="titlebar">
+<div class="controls">
+<button type="button" aria-label="Close"></button>
+<button type="button" aria-label="Minimize"></button>
+<button type="button" aria-label="Zoom"></button>
+</div>
+<h2 id="selected-title">Selected Projects</h2>
+</div>
+<div class="list">
+<div class="columns" aria-hidden="true"><span>Name</span><span>Description</span><span>Kind</span></div>
 <a class="project" href="https://scorch.jcstein.dev">
 <strong>Scorch</strong><span>Mapping war damage, oil fires, and emissions with public data.</span><small>Web app</small><i aria-hidden="true">↗</i>
 </a>
@@ -24,14 +43,7 @@
 <a class="project" href="https://celestia-cool.jcstein.dev">
 <strong>celestia.cool</strong><span>See the transactions waiting for a place in a Celestia block.</span><small>Web app</small><i aria-hidden="true">↗</i>
 </a>
+<div class="status">5 items <a href="projects.html">All projects →</a></div>
+</div>
 </section>
-
-<footer class="contact">
-<nav aria-label="Social profiles">
-<a href="https://github.com/jcstein">GitHub</a>
-<a href="https://x.com/JoshCStein">X</a>
-<a href="https://warpcast.com/jcs">Farcaster</a>
-<a href="https://bsky.app/profile/jcs.bsky.social">Bluesky</a>
-</nav>
-<a href="verify.html">Verify my identity <span aria-hidden="true">→</span></a>
-</footer>
+</div>

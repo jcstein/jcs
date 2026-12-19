@@ -1,1 +1,9 @@
 <script defer data-domain="jcstein.dev" src="https://plausible.io/js/plausible.js"></script>
+<script>
+    try {
+        const mode = localStorage.getItem("aqua-mode");
+        if (mode) document.documentElement.style.colorScheme = mode;
+    } catch {}
+</script>
+<link rel="stylesheet" href="{{ path_to_root }}desktop.css">
+<script defer src="{{ path_to_root }}desktop.js"></script>
