@@ -20,13 +20,15 @@ jobs:
           "$RUNNER_TEMP/mdbook" build
       - name: Check homepage assets and chapter layout
         run: |
-          grep -F 'id="desktop"' book/index.html
-          grep -F 'desktop.css' book/index.html
-          grep -F 'desktop.js' book/index.html
           test -s book/desktop.css
           test -s book/desktop.js
-          grep -F 'class="masthead"' book/about-me.html
-          if grep -F 'desktop.js' book/about-me.html; then exit 1; fi
+          for page in index about-me projects presentations my-work verify; do
+            grep -F 'id="desktop"' "book/$page.html"
+            grep -F 'desktop.css' "book/$page.html"
+            grep -F 'desktop.js' "book/$page.html"
+            grep -F 'class="appearance"' "book/$page.html"
+          done
+          grep -F 'id="chapter-bar"' book/about-me.html
       - uses: actions/upload-artifact@v4
         with:
           name: site-preview
