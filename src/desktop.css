@@ -1,0 +1,278 @@
+/* Keep mdBook's normal reading layout on chapter and print pages. */
+@media screen {
+    body:has(#desktop) {
+        --bg: #1667c0;
+        --fg: #10141b;
+        --links: #004bad;
+        --stripes: repeating-linear-gradient(white 0 2px, #edf0f3 2px 4px);
+
+        color-scheme: light;
+    }
+
+    body:has(#desktop) :is(.masthead, .menu-bar, .sidebar, .sidebar-resize-handle, .nav-wrapper) {
+        display: none !important;
+    }
+    body:has(#desktop) :is(.page-wrapper, .page, .content, main) {
+        display: block;
+        margin: 0;
+        padding: 0;
+        max-width: none;
+        border: none;
+        background: transparent;
+        transform: none;
+    }
+
+    #desktop {
+        font: 15px/1.4 "Lucida Grande", "Lucida Sans Unicode", Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100svh;
+        background: #1667c0 url(img/aqua.svg) center / 100% 100% no-repeat;
+        color: #10141b;
+    }
+    #desktop a { text-decoration: none; color: inherit; }
+    #desktop a:focus-visible { outline: 3px solid #fc0; outline-offset: -2px; }
+    #desktop .menubar {
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+        background: var(--stripes);
+        box-shadow: 0 1px 1px #0008, 0 4px 10px #00205655;
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+    #desktop .menubar a, .menubar time {
+        display: flex;
+        align-items: center;
+        padding: 5px 12px;
+        gap: 10px;
+    }
+    .menubar time { margin-left: auto; font-variant-numeric: tabular-nums; }
+    .brand { font-weight: bold; }
+    .brand img { width: 23px; }
+    #desktop .menubar a:hover, #desktop .project:hover {
+        background: linear-gradient(#459aff, #0655ca);
+        color: white;
+    }
+    #desktop .files {
+        position: absolute;
+        right: 3%;
+        top: 68px;
+        display: grid;
+        gap: 26px;
+        color: white;
+        text-align: center;
+        text-shadow: 0 1px 3px #001031, 0 1px 1px #0009;
+        font-weight: bold;
+        font-size: 14px;
+    }
+    .files img {
+        width: 62px;
+        display: block;
+        margin: 0 auto 3px;
+        filter: drop-shadow(0 3px 3px #00234b88);
+    }
+    .files a:hover img { filter: brightness(1.2); }
+
+    .windows {
+        width: min(754px, calc(100% - 240px));
+        margin: auto;
+        padding: 36px 0;
+        display: grid;
+        gap: 28px;
+    }
+    .windows section {
+        background: white;
+        border: 1px solid #23436d;
+        border-radius: 10px 10px 5px 5px;
+        box-shadow: 0 14px 30px #00184166, 0 3px 6px #00184155;
+        overflow: hidden;
+    }
+    #intro { width: 90%; justify-self: center; }
+    .titlebar, .status {
+        background: linear-gradient(#fff9, transparent 50%, #7c87973b), var(--stripes);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        border-bottom: 1px solid #9fa4a9;
+        text-shadow: 0 1px white;
+    }
+    #desktop h2, .titlebar b {
+        line-height: 1.2;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: bold;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .titlebar h2::before, .project strong::before {
+        content: "";
+        background: url(img/folder.svg) center / contain no-repeat;
+        width: 19px;
+        height: 19px;
+        flex: none;
+    }
+    .titlebar b::before {
+        content: "";
+        width: 11px;
+        height: 14px;
+        background: repeating-linear-gradient(white 0 2px,#b3bfd0 2px 3px);
+        border: 1px solid #828990;
+    }
+    .controls { position: absolute; left: 6px; display: flex; }
+    .controls button {
+        background: none;
+        border: none;
+        padding: 7px 4px;
+        cursor: pointer;
+        color: #412600;
+    }
+    .controls button::after {
+        content: "";
+        display: block;
+        font: bold 13px/14px Arial;
+        width: 14px;
+        height: 14px;
+        border: 1px solid #0006;
+        border-radius: 50%;
+        background: radial-gradient(ellipse 45% 25% at 50% 22%, #fff, transparent),
+            radial-gradient(circle at 50% 95%, #fff8, transparent 60%), var(--lamp, #ff4434);
+        box-shadow: inset 0 2px 3px #0004, 0 1px white;
+    }
+    .controls button:nth-child(2) { --lamp: #ffbd00; }
+    .controls button:nth-child(3) { --lamp: #57cd22; }
+    .controls:hover button:first-child::after { content: "×"; }
+    .controls:hover button:nth-child(2)::after { content: "−"; }
+    .controls:hover button:last-child::after { content: "+"; }
+    .windows .collapsed > :last-child { display: none; }
+    #desktop section.zoomed { width: 100%; font-size: 1.17em; }
+    #desktop section.zoomed .project { padding-block: 18px; }
+
+    .bio { display: flex; align-items: center; gap: 26px; padding: 26px 32px; }
+    .bio img {
+        width: 128px;
+        padding: 4px;
+        border: 1px solid #a3a3a3;
+        box-shadow: 0 2px 4px #0003;
+    }
+    #desktop h1 { font: bold 2.45em/1.1 "Lucida Grande", Arial, sans-serif; margin: 0; }
+    #desktop p { margin: 7px 0 0; line-height: 1.45; }
+    #desktop p a { color: var(--links); text-decoration: underline; }
+    .columns, #desktop .project {
+        display: grid;
+        grid-template-columns: 26% 58% 16%;
+        align-items: center;
+        font-size: .93em;
+    }
+    .columns { background: linear-gradient(#fff,#ced3db); border-bottom: 1px solid #98a2ae; }
+    .columns span { padding: 3px 14px; border-right: 1px solid #999; }
+    .columns span:first-child { background: linear-gradient(#c7eeff,#7ab8fa 55%,#b7e4ff); }
+
+    #desktop .project { padding: 10px 0; position: relative; }
+    .project:nth-child(even) { background: #ebf3ff; }
+    .project > * { padding: 0 14px; }
+    .project strong { display: flex; align-items: center; gap: 9px; font-size: 1.06em; }
+    .project strong::before { width: 27px; height: 27px; }
+    .project small { font-size: .94em; }
+    .project i { display: none; }
+    .status { border-top: 1px solid #acb2bc; font-size: 13px; height: 37px; }
+    #desktop .status a {
+        position: absolute;
+        right: 11px;
+        border-radius: 22px;
+        border: 1px solid #2572bd;
+        background: linear-gradient(#ebfbff, #86c9ff 48%, #53a6fb 52%,#b5f1ff);
+        padding: 2px 14px;
+        box-shadow: 0 1px 2px #0003;
+    }
+    .status a:hover { filter: brightness(1.1); }
+
+    #desktop .dock {
+        display: flex;
+        gap: clamp(5px, 1.1vw, 14px);
+        background: linear-gradient(#ffffffba,#b8d9f38c);
+        border: 1px solid #ffffffcf;
+        border-radius: 14px 14px 0 0;
+        box-shadow: 0 0 8px #123c7344;
+        padding: 9px 12px 10px;
+    }
+    #desktop .dock a {
+        width: clamp(34px, 11vw, 54px);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        position: relative;
+        font: bold clamp(24px, 7vw, 36px)/1 Arial;
+        color: white;
+        filter: drop-shadow(0 3px 2px #18304e77);
+    }
+    .dock img { width: 100%; }
+    .dock a:nth-child(n+3) {
+        background: linear-gradient(#ffffff6b,transparent 50%,#0003 51%,#fff2), var(--tile,#171b25);
+        border-radius: 23%;
+        box-shadow: inset 0 0 2px 1px #0006;
+    }
+    .dock a:nth-child(3) { border-radius: 50%; }
+    .dock a:nth-child(5) { --tile: #7542c1; }
+    .dock a:nth-child(6) { --tile: #008bff; }
+    .dock a:last-child { --tile: #ffad00; margin-left: 8px; }
+    .dock a:is(:hover,:focus-visible) { transform: translateY(-5px); z-index: 1; }
+    .dock a:is(:hover,:focus-visible)::after {
+        content: attr(aria-label);
+        position: absolute;
+        bottom: 112%;
+        font: 14px/1.6 Arial;
+        background: #151e35e6;
+        border-radius: 6px;
+        padding: 0 8px;
+        white-space: nowrap;
+    }
+    .dock a:first-child::after { left: 0; }
+    .dock a:last-child::after { right: 0; }
+
+    @media (min-width: 721px) and (max-height: 820px) {
+        .windows { padding: 18px 0; gap: 18px; }
+        .bio { padding-block: 16px; }
+        #desktop .project { padding-block: 8px; }
+    }
+    @media (max-width: 940px) {
+        #desktop .files { display: none; }
+        .windows { width: min(754px, 95%); }
+    }
+    @media (max-width: 720px) {
+        #desktop .menubar { padding: 0 3px; justify-content: space-evenly; font-size: 14px; }
+        #desktop .menubar a { padding: 0 5px; min-height: 44px; }
+        .menubar time, .brand img, .columns, .project small, .titlebar h2::before { display: none; }
+        .windows { padding: 20px 0 30px; gap: 18px; }
+        #intro { width: 100%; }
+        .titlebar { height: 42px; }
+        .controls { left: 2px; }
+        .controls button { padding: 12px 7px; }
+        #desktop h2 { margin-left: 60px; }
+        .bio { display: block; padding: 18px; }
+        .bio img { width: 68px; float: left; margin: 0 14px 10px 0; }
+        #desktop h1 { font-size: 1.75em; }
+        #desktop p:last-child { clear: both; }
+        #desktop .project { grid-template-columns: 1fr; gap: 3px; padding: 11px 0 11px 36px; }
+        .project strong::before { position: absolute; left: 12px; top: 9px; }
+        #desktop .project i { display: block; position: absolute; right: 0; top: 11px; }
+        .status { justify-content: start; padding-left: 16px; height: 44px; }
+        #desktop .status a { padding: 5px 16px; }
+        #desktop .dock { padding-inline: 7px; }
+    }
+    @media (max-width: 370px) {
+        #desktop .menubar { font-size: 12px; }
+        #desktop h2 { font-size: 13px; }
+        .bio { padding: 12px; }
+    }
+}
+@media print {
+    #desktop :is(nav, button, .columns, .status) { display: none; }
+    .bio img { width: 100px; }
+    .project { display: grid; margin: 1em 0; }
+}
